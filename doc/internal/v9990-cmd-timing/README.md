@@ -122,7 +122,12 @@ word. Clocks for each word, display off:
 - **LINE wraps.** In P1 a line that passes the layer's edge goes on from
   the other edge of the same row, and takes its full length's time.
 - **BMLL: a count with a low byte of 0 takes the time of 256 bytes more**
-  (256, 1024, 2048, 4096 bytes: all of them, in every mode).
+  (256, 1024, 2048, 4096 bytes: all of them, in every mode). It also
+  **copies** those 256 bytes: V9MEDIR, on an FS-A1ST with a TRH9000 in P1
+  with the display off, found the 256 bytes after the destination changed
+  for counts 256, 512 and 1024 (and the write mask applied to them), and
+  nothing past the destination for 255, 257 and 1023. See
+  https://github.com/djogopatrao/v9medir/blob/main/FINDINGS.md#1-bmll-copies-256-extra-bytes-when-the-low-byte-of-the-count-is-0
 - BMLL takes 0.6 clocks a byte more when the source and destination
   bytes are in different chips (addresses of different parity). It needs
   no more accesses.
@@ -162,8 +167,6 @@ Relative error of the median for the cases of 200 clocks or more:
   display off. The access count is right; some time for each row is
   missing.
 - **2 bits a pixel:** LMMV in the overscan modes is 5-7% too slow.
-- **BMLL's 256 bytes more:** only their time is emulated. Whether the
-  chip also copies them was not measured.
 - **LINE's wrap** was only measured in P1. In the other modes openMSX
   still ends the line at the image's edge.
 - LMMC, LMCM, CMMC and CMMK (the CPU sets their pace) keep their old
